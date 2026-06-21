@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- PWA / App -->
+    <meta name="theme-color" content="#d45a20" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#d45a20" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- iOS / iPadOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Spotter" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <link rel="apple-touch-startup-image" href="/icon-512.png" />
+
+    <!-- Android -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Spotter Local" />
+
+    <!-- SEO -->
+    <title>Spotter Local — Negócios de Moçambique</title>
+    <meta name="description" content="Descobre restaurantes, hotéis, farmácias e serviços abertos perto de ti em Moçambique." />
+    <meta name="keywords" content="moçambique, maputo, inhambane, restaurantes, hotéis, negócios locais" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Spotter Local — Negócios de Moçambique" />
+    <meta property="og:description" content="Descobre negócios locais perto de ti." />
+    <meta property="og:image" content="/icon-512.png" />
+
+    <!-- Ícone -->
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+
+    <!-- Splash screen inline — evita flash branco no launch -->
+    <style>
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: #f9f6f2;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        overscroll-behavior: none;
+      }
+      /* Safe areas iOS/Android */
+      #root {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      /* Splash loader antes do React montar */
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(160deg, #d45a20 0%, #b03a10 60%, #6b21a8 100%);
+        z-index: 9999;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      #splash-logo {
+        width: 88px;
+        height: 88px;
+        border-radius: 24px;
+        background: rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.3);
+        animation: splash-pop 0.5s cubic-bezier(0.22,1,0.36,1) both;
+      }
+      #splash-logo img { width: 56px; height: 56px; border-radius: 12px; }
+      #splash-name {
+        margin-top: 16px;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.3px;
+        animation: splash-fade 0.5s 0.15s ease both;
+      }
+      #splash-sub {
+        margin-top: 4px;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.75);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        animation: splash-fade 0.5s 0.25s ease both;
+      }
+      #splash-dot {
+        margin-top: 48px;
+        width: 36px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255,255,255,0.3);
+        overflow: hidden;
+        animation: splash-fade 0.4s 0.3s ease both;
+      }
+      #splash-dot::after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: #fff;
+        border-radius: 2px;
+        animation: splash-bar 1.2s 0.4s ease infinite;
+      }
+      @keyframes splash-pop {
+        from { opacity: 0; transform: scale(0.8); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes splash-fade {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes splash-bar {
+        0%   { transform: translateX(-100%); }
+        100% { transform: translateX(350%); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Splash nativo — desaparece quando React montar -->
+    <div id="splash">
+      <div id="splash-logo">
+        <img src="/icon-512.png" alt="Spotter Local" />
+      </div>
+      <div id="splash-name">Spotter Local</div>
+      <div id="splash-sub">by XTACK</div>
+      <div id="splash-dot"></div>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Remove splash assim que o React montar
+      window.__hideSplash = function() {
+        var s = document.getElementById('splash');
+        if (s) {
+          s.classList.add('hidden');
+          setTimeout(function() { s.remove(); }, 450);
+        }
+      };
+    </script>
+  </body>
+</html>
